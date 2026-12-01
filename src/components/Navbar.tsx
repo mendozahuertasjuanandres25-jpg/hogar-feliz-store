@@ -1,4 +1,5 @@
-import { Search, Menu, Store, LogIn, LogOut, User as UserIcon, Home, Gamepad2, Smartphone, MessageCircle, LayoutDashboard } from "lucide-react";
+import { Search, Menu, Store, LogIn, LogOut, User as UserIcon, Home, Gamepad2, Smartphone, MessageCircle, LayoutDashboard, Bot } from "lucide-react";
+import { useShoppingAssistant } from "@/components/ShoppingAssistant";
 import CartSheet from "@/components/CartSheet";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -20,6 +21,7 @@ const Navbar = () => {
   const { user, signOut } = useAuth();
   const { isAdmin } = useIsAdmin();
   const navigate = useNavigate();
+  const { openAssistant } = useShoppingAssistant();
 
   useEffect(() => {
     const fetchCategories = async () => {
@@ -57,6 +59,9 @@ const Navbar = () => {
 
                 <div className="mt-6 space-y-6 overflow-y-auto">
                   <div className="space-y-1">
+                    <Button variant="ghost" className="w-full justify-start px-3 text-primary" onClick={() => { setMenuOpen(false); openAssistant(); }}>
+                      <Bot className="w-4 h-4" /> Asistente de compras
+                    </Button>
                     <Link
                       to="/"
                       onClick={() => setMenuOpen(false)}
@@ -166,6 +171,9 @@ const Navbar = () => {
 
           {/* Actions */}
           <div className="flex items-center gap-2">
+            <Button variant="ghost" size="sm" title="Asistente de compras" aria-label="Abrir asistente de compras" onClick={openAssistant} className="text-primary">
+              <Bot className="w-4 h-4" /><span className="hidden lg:inline">Asistente IA</span>
+            </Button>
             {user ? (
               <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
                 <Link to="/perfil">
